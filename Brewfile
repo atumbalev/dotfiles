@@ -16,6 +16,7 @@ brew "jq"
 brew "tmux"
 brew "herdr"
 brew "kubernetes-cli"
+cask "docker-desktop"  # docker engine, CLI, compose
 brew "md2pdf"
 
 # Languages / runtimes

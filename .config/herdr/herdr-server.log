@@ -1,0 +1,47 @@
+2026-11-19T16:31:04.600829Z  INFO herdr::server::headless::bootstrap: server using persistent user service context
+2026-11-19T16:31:04.601053Z  INFO herdr::platform::macos: raised server file descriptor soft limit previous=256 target=8192
+2026-11-19T16:31:04.601634Z  INFO herdr::api::server: api server listening path=/Users/atanastumbalev/.config/herdr/herdr.sock
+2026-11-19T16:31:04.603838Z  INFO herdr::persist::io: session file is missing event="persist.restore" subsystem="persist" outcome="missing" path=/Users/atanastumbalev/.config/herdr/session.json
+2026-11-19T16:31:04.604509Z  INFO herdr::app: using pane scrollback configuration pane_scrollback_limit_bytes=10000000
+2026-11-19T16:31:04.630706Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-19T16:31:04.632433Z  INFO herdr::logging: spawning pane terminal event="pane.spawn.start" subsystem="pane" outcome="started" pane_id=1 rows=40 cols=119 scrollback_limit_bytes=10000000
+2026-11-19T16:31:04.636410Z  INFO herdr::logging: pane child spawned event="pane.spawned" subsystem="pane" outcome="ok" pane_id=1 pid=70497
+2026-11-19T16:31:04.637333Z  INFO herdr::logging: workspace created event="workspace.create" subsystem="workspace" outcome="ok" workspace_id="w1" pane_id=1
+2026-11-19T16:31:04.637344Z  INFO herdr::logging: workspace focused event="workspace.focus" subsystem="workspace" outcome="ok" workspace_id="w1"
+2026-11-19T16:31:04.637350Z  INFO herdr::logging: tab focused event="tab.focus" subsystem="tab" outcome="ok" workspace_id="w1" tab_id="w1:t1"
+2026-11-19T16:31:04.637355Z  INFO herdr::server::headless::bootstrap: created startup workspace cwd=/Users/atanastumbalev
+2026-11-19T16:31:04.637693Z  INFO herdr::server::headless: client protocol socket listening path=/Users/atanastumbalev/.config/herdr/herdr-client.sock
+2026-11-19T16:31:04.637754Z  INFO herdr::server::headless::bootstrap: herdr server started api_socket=/Users/atanastumbalev/.config/herdr/herdr.sock client_socket=/Users/atanastumbalev/.config/herdr/herdr-client.sock
+2026-11-19T16:31:04.638330Z  INFO herdr::logging: herdr starting event="app.startup" subsystem="server" outcome="started" pid=70478
+2026-11-19T16:31:04.670580Z  INFO herdr::server::headless: client connected client_id=2 cols=292 rows=79 cell_width_px=16 cell_height_px=34 surface_active=true render_encoding=SemanticFrame
+2026-11-19T16:31:09.665029Z  INFO herdr::persist::writer: preserved session recovery copy event="persist.backup" subsystem="persist" outcome="ok" path=/Users/atanastumbalev/.config/herdr/session.json backup_path=/Users/atanastumbalev/.config/herdr/session-snapshots/session-000000000000000000001795105869655165000-70478-0.json
+2026-11-19T16:31:09.665618Z  INFO herdr::logging: session saved event="persist.save" subsystem="persist" outcome="ok" path=/Users/atanastumbalev/.config/herdr/session.json workspaces=1
+2026-11-19T16:31:24.789074Z  INFO herdr::pane: agent changed pane=1 previous_agent=None agent=Some(Claude) process=claude pgid=Some(70808)
+2026-11-19T16:31:37.824584Z  INFO herdr::pane: agent changed pane=1 previous_agent=Some(Claude) agent=None pgid=Some(70497)
+2026-11-19T16:32:25.537769Z  INFO herdr::server::headless: client detached client_id=2
+2026-11-19T17:01:19.698253Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-19T21:22:51.440028Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-20T06:16:09.906080Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-20T07:48:51.010664Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-20T12:44:31.989791Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-20T13:14:31.987425Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-20T13:44:32.039132Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-20T14:14:32.074597Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-20T15:19:46.760898Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-20T15:49:46.816058Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-20T16:41:36.687949Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-20T17:56:17.126068Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-20T23:39:48.887699Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-21T06:38:11.048082Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-21T07:51:19.584093Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-21T09:07:37.509362Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-21T14:08:26.695089Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-21T14:38:26.699770Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-21T18:21:47.803077Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-21T21:12:13.156217Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-21T23:55:42.533168Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-22T00:27:56.015760Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-22T01:12:29.964414Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-22T01:46:55.114016Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-22T04:13:02.183586Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"
+2026-11-22T07:33:54.410853Z  INFO herdr::logging: checking for updates event="update.check.start" subsystem="update" outcome="started"

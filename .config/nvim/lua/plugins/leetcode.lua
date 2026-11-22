@@ -35,6 +35,15 @@ return {
         home = vim.fn.expand("~/Documents/interview-prep/leetcode"),
       },
     },
+    config = function(_, opts)
+      -- sign in through the browser instead of pasting cookies (`:Leet cookie paste` still works);
+      -- has to run before leetcode's setup
+      require("leetcode_browser_login").setup({
+        browser = "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser",
+        profile = vim.fn.stdpath("data") .. "/leetcode/brave-profile",
+      })
+      require("leetcode").setup(opts)
+    end,
   },
   -- problem descriptions are rendered from HTML
   {
