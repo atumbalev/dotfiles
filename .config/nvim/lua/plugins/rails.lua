@@ -18,19 +18,20 @@ return {
   -- Completion: ruby-lsp only sees statically defined methods, so it can't complete
   -- Rails' runtime ones (column attributes like `@wishlist.name`, `Model.where/all/order`).
   -- When `solargraph` is on PATH (`gem install solargraph solargraph-rails`, plus a
-  -- `.solargraph.yml` with `plugins: [solargraph-rails]` in the app), it takes over
-  -- completion only; ruby-lsp keeps hover, definition, references, rename, etc.
+  -- `.solargraph.yml` with `plugins: [solargraph-rails]` in the app), it handles completion
+  -- in .rb files (see the blink.cmp filter below); ruby-lsp keeps completion in .erb files,
+  -- which solargraph doesn't support, plus hover, definition, references, rename, etc.
+  --
+  -- ERB: `html` (tags/attributes) and `emmet_language_server` (`ul>li*3` expansion)
+  -- also attach to eruby buffers.
   {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {
         rubocop = { cmd = { "bundle", "exec", "rubocop", "--lsp" }, mason = false },
-        ruby_lsp = {
-          init_options = {
-            linters = {},
-            enabledFeatures = { completion = not has_solargraph },
-          },
-        },
+        ruby_lsp = { init_options = { linters = {} } },
+        html = { filetypes = { "html", "eruby" } },
+        emmet_language_server = { filetypes = { "html", "eruby", "css" } },
         solargraph = {
           enabled = has_solargraph,
           mason = false,
@@ -53,6 +54,28 @@ return {
               client.server_capabilities[cap] = nil
             end
           end,
+        },
+      },
+    },
+  },
+
+  -- In .rb files, show solargraph's completions instead of ruby-lsp's (no duplicates).
+  {
+    "saghen/blink.cmp",
+    optional = true,
+    opts = {
+      sources = {
+        providers = {
+          lsp = {
+            transform_items = function(ctx, items)
+              if not has_solargraph or vim.bo[ctx.bufnr].filetype ~= "ruby" then
+                return items
+              end
+              return vim.tbl_filter(function(item)
+                return item.client_name ~= "ruby_lsp"
+              end, items)
+            end,
+          },
         },
       },
     },
