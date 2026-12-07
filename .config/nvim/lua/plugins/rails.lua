@@ -19,8 +19,8 @@ return {
   -- Rails' runtime ones (column attributes like `@wishlist.name`, `Model.where/all/order`).
   -- When `solargraph` is on PATH (`gem install solargraph solargraph-rails`, plus a
   -- `.solargraph.yml` with `plugins: [solargraph-rails]` in the app), it handles completion
-  -- in .rb files (see the blink.cmp filter below); ruby-lsp keeps completion in .erb files,
-  -- which solargraph doesn't support, plus hover, definition, references, rename, etc.
+  -- in .rb files (see the blink.cmp filter below); in .erb files,
+  -- which solargraph doesn't support, lua/rails_erb.lua does. ruby-lsp keeps hover, definition, references, rename, etc.
   --
   -- ERB: `html` (tags/attributes) and `emmet_language_server` (`ul>li*3` expansion)
   -- also attach to eruby buffers.
@@ -28,6 +28,18 @@ return {
     "neovim/nvim-lspconfig",
     opts = {
       servers = {
+        tailwindcss = {
+          -- K also works on the app's own classes
+          keys = {
+            {
+              "K",
+              function()
+                require("css_hover").hover()
+              end,
+              desc = "Hover",
+            },
+          },
+        },
         rubocop = { cmd = { "bundle", "exec", "rubocop", "--lsp" }, mason = false },
         ruby_lsp = { init_options = { linters = {} } },
         html = { filetypes = { "html", "eruby" } },
@@ -60,19 +72,28 @@ return {
   },
 
   -- In .rb files, show solargraph's completions instead of ruby-lsp's (no duplicates).
+  -- In .erb files, add Rails completion inside <% %> (lua/rails_erb.lua) and hide HTML/emmet there.
   {
     "saghen/blink.cmp",
     optional = true,
     opts = {
+      -- no automatic `()` in views: `link_to "Home"`, not `link_to()`
+      completion = { accept = { auto_brackets = { blocked_filetypes = { "eruby" } } } },
       sources = {
+        per_filetype = { eruby = { inherit_defaults = true, "rails_erb" } },
         providers = {
+          rails_erb = { name = "Rails", module = "rails_erb", async = true, score_offset = 5 },
           lsp = {
             transform_items = function(ctx, items)
-              if not has_solargraph or vim.bo[ctx.bufnr].filetype ~= "ruby" then
-                return items
+              local hidden = {}
+              local ft = vim.bo[ctx.bufnr].filetype
+              if ft == "ruby" and has_solargraph then
+                hidden = { ruby_lsp = true }
+              elseif ft == "eruby" and require("rails_erb").ruby_before_cursor(ctx.bufnr, ctx.cursor[1], ctx.cursor[2]) then
+                hidden = { html = true, emmet_language_server = true }
               end
               return vim.tbl_filter(function(item)
-                return item.client_name ~= "ruby_lsp"
+                return not hidden[item.client_name]
               end, items)
             end,
           },
@@ -96,7 +117,21 @@ return {
   {
     "stevearc/conform.nvim",
     opts = {
+      formatters = {
+        -- npm install -g @herb-tools/formatter
+        herb_format = {
+          command = "herb-format",
+          args = { "-", "--max-line-length", "120" },
+          -- not text emails etc., where line breaks matter
+          condition = function(_, ctx)
+            return ctx.filename:match("%.html%.erb$") ~= nil
+          end,
+        },
+      },
       formatters_by_ft = {
+        -- Instead of the ruby extra's erb_format, which misindents Ruby arguments, splits inline
+        -- text and crashes on some layouts. "never": don't fall back to the HTML language server.
+        eruby = { "herb_format", lsp_format = "never" },
         ["eruby.yaml"] = function()
           return {}
         end,
