@@ -1,5 +1,0 @@
-2026-11-19T16:31:04.648673Z  INFO herdr::logging: herdr starting event="app.startup" subsystem="client" outcome="started" pid=70477
-2026-11-19T16:31:04.648724Z  INFO herdr::client: connecting to server path=/Users/atanastumbalev/.config/herdr/herdr-client.sock
-2026-11-19T16:31:04.670591Z  INFO herdr::client::handshake: endpoint handshake succeeded generation=1 server_version=0.9.5
-2026-11-19T16:32:25.537076Z  INFO herdr::client: client terminal unavailable; detaching err=Inappropriate ioctl for device (os error 25)
-2026-11-19T16:32:25.538636Z  INFO herdr::logging: herdr exiting event="app.shutdown" subsystem="client" outcome="completed" pid=70477

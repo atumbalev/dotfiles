@@ -1,0 +1,4 @@
+# herdr keeps its logs, sockets and sessions next to its config
+.config/herdr/*
+!.config/herdr/config.toml
+.DS_Store
