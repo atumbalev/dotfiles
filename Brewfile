@@ -13,7 +13,6 @@ brew "lazygit"
 
 # CLI
 brew "gh"
-brew "render"   # Render hosting
 brew "jq"
 brew "tmux"
 brew "herdr"

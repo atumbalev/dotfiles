@@ -75,7 +75,7 @@ mise install
 # 7. Command-line tools from gem and npm
 info "Installing gems and npm packages"
 mise exec -- gem install --conservative solargraph solargraph-rails  # completion in .rb files
-npm install -g @herb-tools/formatter neon                            # .erb formatter, Neon CLI
+npm install -g @herb-tools/formatter                                 # .erb formatter
 
 # 8. Neovim plugins (LazyVim installs LSPs/parsers on first open of each filetype)
 info "Syncing Neovim plugins"
