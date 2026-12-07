@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Bootstrap a Mac from this repo. Safe to re-run.
-#   git clone git@github.com:atumbalev/dotfiles.git ~/dotfiles && ~/dotfiles/install.sh
+#   git clone https://github.com/atumbalev/dotfiles.git ~/dotfiles && ~/dotfiles/install.sh
 set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -32,7 +32,9 @@ eval "$(/opt/homebrew/bin/brew shellenv 2>/dev/null || /usr/local/bin/brew shell
 
 # 3. Packages, zsh plugins, apps
 info "Installing Brewfile packages"
-brew bundle --file "$DOTFILES/Brewfile"
+# One failed app shouldn't stop the rest. --adopt: take over apps installed by hand.
+HOMEBREW_CASK_OPTS="--adopt" brew bundle --file "$DOTFILES/Brewfile" ||
+  info "Some packages failed to install (see above); continuing"
 
 # 4. Oh My Zsh (only the framework + git plugin; theme and plugins come from Homebrew)
 if [[ ! -d "$HOME/.oh-my-zsh" ]]; then
@@ -57,6 +59,7 @@ link() {
   info "Linked ~/$1"
 }
 
+link .zprofile
 link .zshrc
 link .p10k.zsh
 link .config/nvim
@@ -69,8 +72,31 @@ link .config/mise
 info "Installing mise runtimes"
 mise install
 
-# 7. Neovim plugins (LazyVim installs LSPs/parsers on first open of each filetype)
+# 7. Command-line tools from gem and npm
+info "Installing gems and npm packages"
+mise exec -- gem install --conservative solargraph solargraph-rails  # completion in .rb files
+npm install -g @herb-tools/formatter neon                            # .erb formatter, Neon CLI
+
+# 8. Neovim plugins (LazyVim installs LSPs/parsers on first open of each filetype)
 info "Syncing Neovim plugins"
 nvim --headless "+Lazy! sync" +qa
+
+# 9. iTerm profile (font, colors, keys); the default one on a Mac where iTerm hasn't been set up
+ITERM="$HOME/Library/Application Support/iTerm2/DynamicProfiles"
+if ! defaults read com.googlecode.iterm2 "New Bookmarks" >/dev/null 2>&1; then
+  info "Adding the iTerm profile"
+  mkdir -p "$ITERM"
+  cp "$DOTFILES/iterm2/profile.json" "$ITERM/dotfiles.json"
+  defaults write com.googlecode.iterm2 "Default Bookmark Guid" -string "dotfiles-nasko"
+fi
+
+# 10. Git
+git config --global push.autoSetupRemote true
+if ! git config --global user.email >/dev/null; then
+  info "Set your git identity:"
+  echo '  git config --global user.name "Your Name"'
+  echo '  git config --global user.email you@example.com'
+fi
+gh auth status >/dev/null 2>&1 || info "Sign in to GitHub: gh auth login"
 
 info "Done. Open a new terminal (or run: exec zsh)."

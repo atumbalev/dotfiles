@@ -12,10 +12,13 @@ brew "fd"
 brew "lazygit"
 
 # CLI
+brew "gh"
+brew "render"   # Render hosting
 brew "jq"
 brew "tmux"
 brew "herdr"
 brew "kubernetes-cli"
+cask "dbeaver-community"
 cask "docker-desktop"  # docker engine, CLI, compose
 brew "md2pdf"
 
@@ -26,6 +29,7 @@ brew "uv"
 brew "openjdk"
 brew "mise"     # ruby + other runtime versions
 brew "libyaml"  # needed to compile ruby (psych)
+brew "openssl@3"  # needed to compile ruby
 cask "dotnet-sdk"
 
 # AI
@@ -33,7 +37,12 @@ brew "ollama"
 cask "claude"
 cask "claude-code"
 
+# Terminal (MesloLGS NF has the icons powerlevel10k and neovim use)
+cask "iterm2"
+cask "font-meslo-for-powerlevel10k"
+
 # Apps
+cask "rectangle"
 cask "visual-studio-code"
 cask "skim"
 cask "iina"
