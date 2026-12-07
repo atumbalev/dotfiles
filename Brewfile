@@ -23,6 +23,7 @@ brew "md2pdf"
 
 # Languages / runtimes
 brew "node"
+npm "@herb-tools/formatter"  # .erb formatter (not in Homebrew itself)
 brew "deno"
 brew "uv"
 brew "openjdk"
