@@ -44,3 +44,10 @@ type = "popup"
 command = "lazygit"
 width = "90%"
 height = "90%"
+
+[ui]
+# Outer terminal (iTerm) tab/window title. Tokens: {hostname} {workspace} {tab} {pane} {terminal_title}
+window_title = "{workspace} · {tab}"
+
+[ui.toast]
+delivery = "herdr"

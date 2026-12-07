@@ -129,5 +129,14 @@ export PATH="$HOMEBREW_PREFIX/opt/openjdk/bin:$PATH"
 # Ruby (and other runtimes) managed by mise, see .config/mise/config.toml
 command -v mise >/dev/null && eval "$(mise activate zsh)"
 
+# herdr: report cwd as a hostless OSC 7 so ui.window_title's {workspace} follows cd.
+# Workaround for https://github.com/herdrdev/herdr/issues/3200 (OSC 7 with a hostname is ignored).
+# Runs in precmd, not at startup, to stay quiet for p10k instant prompt.
+if [[ $TERM_PROGRAM == herdr ]]; then
+  _herdr_osc7() { printf '\e]7;file://%s\a' "$PWD" }
+  autoload -Uz add-zsh-hook
+  add-zsh-hook precmd _herdr_osc7
+fi
+
 # Must be sourced last
 source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
