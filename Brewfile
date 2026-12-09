@@ -43,6 +43,7 @@ cask "font-meslo-for-powerlevel10k"
 
 # Apps
 cask "rectangle"
+cask "karabiner-elements"  # NuPhy cat key -> Claude Code voice input in iTerm
 cask "visual-studio-code"
 cask "skim"
 cask "iina"

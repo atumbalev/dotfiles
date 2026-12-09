@@ -67,6 +67,7 @@ link .config/ruff
 link .config/tmux
 link .config/herdr
 link .config/mise
+link .config/karabiner
 
 # 6. Runtimes from .config/mise/config.toml (ruby, ...)
 info "Installing mise runtimes"
