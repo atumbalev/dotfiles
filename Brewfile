@@ -35,7 +35,4 @@ if system("id -Gn | grep -qw admin")
   cask "dbeaver-community"
   cask "rectangle"
   cask "visual-studio-code"
-  cask "skim"
-  cask "iina"
-  cask "transmission"
 end
