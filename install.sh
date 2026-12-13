@@ -13,18 +13,10 @@ if ! xcode-select -p >/dev/null 2>&1; then
   exit 1
 fi
 
-# Ask for the password once up front and keep sudo alive until the script exits,
-# so the Homebrew installer and .pkg casks (dotnet-sdk) don't prompt mid-run.
-info "Requesting administrator access (asked once, kept alive until done)"
-sudo -v
-while true; do sudo -n true; sleep 50; kill -0 "$$" || exit; done 2>/dev/null &
-SUDO_KEEPALIVE_PID=$!
-trap 'kill "$SUDO_KEEPALIVE_PID" 2>/dev/null' EXIT
-
-# 2. Homebrew (NONINTERACTIVE skips the "Press RETURN" prompt; sudo is already cached)
-if ! command -v brew >/dev/null 2>&1; then
+# 2. Homebrew (needs an admin; on a managed Mac get it from Self Service first)
+if ! command -v brew >/dev/null 2>&1 && [[ ! -x /opt/homebrew/bin/brew ]]; then
   info "Installing Homebrew"
-  NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 fi
 eval "$(/opt/homebrew/bin/brew shellenv 2>/dev/null || /usr/local/bin/brew shellenv)"
 

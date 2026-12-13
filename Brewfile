@@ -17,22 +17,25 @@ brew "jq"
 brew "tmux"
 brew "herdr"
 brew "kubernetes-cli"
-cask "dbeaver-community"
-cask "docker-desktop"  # docker engine, CLI, compose
 brew "md2pdf"
 
 # AI
 brew "ollama"
-cask "claude"
 cask "claude-code"
 
-# Terminal (MesloLGS NF has the icons powerlevel10k and neovim use)
-cask "iterm2"
+# Font for iTerm (MesloLGS NF has the icons powerlevel10k and neovim use)
 cask "font-meslo-for-powerlevel10k"
 
-# Apps
-cask "rectangle"
-cask "visual-studio-code"
-cask "skim"
-cask "iina"
-cask "transmission"
+# Apps. They install into /Applications, which needs an admin account;
+# on a managed Mac without one, get them from Self Service instead.
+if system("id -Gn | grep -qw admin")
+  cask "iterm2"
+  cask "claude"
+  cask "docker-desktop"  # docker engine, CLI, compose
+  cask "dbeaver-community"
+  cask "rectangle"
+  cask "visual-studio-code"
+  cask "skim"
+  cask "iina"
+  cask "transmission"
+end
