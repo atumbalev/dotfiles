@@ -46,24 +46,14 @@ link .zprofile
 link .zshrc
 link .p10k.zsh
 link .config/nvim
-link .config/ruff
 link .config/tmux
 link .config/herdr
-link .config/mise
 
-# 6. Runtimes from .config/mise/config.toml (ruby, ...)
-info "Installing mise runtimes"
-mise install
-
-# 7. Command-line tools from gem
-info "Installing gems"
-mise exec -- gem install --conservative solargraph solargraph-rails  # completion in .rb files
-
-# 8. Neovim plugins (LazyVim installs LSPs/parsers on first open of each filetype)
+# 6. Neovim plugins (LazyVim installs LSPs/parsers on first open of each filetype)
 info "Syncing Neovim plugins"
 nvim --headless "+Lazy! sync" +qa
 
-# 9. iTerm profile (font, colors, keys); the default one on a Mac where iTerm hasn't been set up
+# 7. iTerm profile (font, colors, keys); the default one on a Mac where iTerm hasn't been set up
 ITERM="$HOME/Library/Application Support/iTerm2/DynamicProfiles"
 if ! defaults read com.googlecode.iterm2 "New Bookmarks" >/dev/null 2>&1; then
   info "Adding the iTerm profile"
@@ -72,7 +62,7 @@ if ! defaults read com.googlecode.iterm2 "New Bookmarks" >/dev/null 2>&1; then
   defaults write com.googlecode.iterm2 "Default Bookmark Guid" -string "dotfiles-nasko"
 fi
 
-# 10. Git
+# 8. Git
 git config --global push.autoSetupRemote true
 if ! git config --global user.email >/dev/null; then
   info "Set your git identity:"

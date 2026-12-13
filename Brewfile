@@ -21,17 +21,6 @@ cask "dbeaver-community"
 cask "docker-desktop"  # docker engine, CLI, compose
 brew "md2pdf"
 
-# Languages / runtimes
-brew "node"
-npm "@herb-tools/formatter"  # .erb formatter (not in Homebrew itself)
-brew "deno"
-brew "uv"
-brew "openjdk"
-brew "mise"     # ruby + other runtime versions
-brew "libyaml"  # needed to compile ruby (psych)
-brew "openssl@3"  # needed to compile ruby
-cask "dotnet-sdk"
-
 # AI
 brew "ollama"
 cask "claude"
