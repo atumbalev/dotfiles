@@ -45,12 +45,12 @@ link .config/herdr
 info "Syncing Neovim plugins"
 nvim --headless "+Lazy! sync" +qa
 
-# 7. iTerm profile (font, colors, keys); the default one on a Mac where iTerm hasn't been set up
+# 7. iTerm profile (font, colors, keys); made the default only where iTerm hasn't been set up
 ITERM="$HOME/Library/Application Support/iTerm2/DynamicProfiles"
+mkdir -p "$ITERM"
+cp "$DOTFILES/iterm2/profile.json" "$ITERM/dotfiles.json"
 if ! defaults read com.googlecode.iterm2 "New Bookmarks" >/dev/null 2>&1; then
-  info "Adding the iTerm profile"
-  mkdir -p "$ITERM"
-  cp "$DOTFILES/iterm2/profile.json" "$ITERM/dotfiles.json"
+  info "Making the dotfiles iTerm profile the default"
   defaults write com.googlecode.iterm2 "Default Bookmark Guid" -string "dotfiles-nasko"
 fi
 
