@@ -4,9 +4,7 @@
 set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BACKUP="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
-
-info() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
+source "$DOTFILES/lib.sh"
 
 # 1. Xcode command line tools (git, compilers for treesitter parsers)
 if ! xcode-select -p >/dev/null 2>&1; then
@@ -44,21 +42,6 @@ if [[ ! -d "$HOME/.oh-my-zsh" ]]; then
 fi
 
 # 5. Symlinks (existing files are moved to $BACKUP, never deleted)
-link() {
-  local src="$DOTFILES/$1" dst="$HOME/$1"
-  if [[ -L "$dst" && "$(readlink "$dst")" == "$src" ]]; then
-    return
-  fi
-  if [[ -e "$dst" || -L "$dst" ]]; then
-    mkdir -p "$BACKUP/$(dirname "$1")"
-    mv "$dst" "$BACKUP/$1"
-    info "Backed up ~/$1 to $BACKUP/$1"
-  fi
-  mkdir -p "$(dirname "$dst")"
-  ln -s "$src" "$dst"
-  info "Linked ~/$1"
-}
-
 link .zprofile
 link .zshrc
 link .p10k.zsh
